@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --color-bg-start: #fffafa;
+    /* Lighter white-ish peach */
+    --color-bg-end: #fff8fc;
+    --color-rose-gold: #b76e79;
+    /* Keep for borders/accents */
+    --color-text-heading: #8b0022;
+    /* Deep Crimson for text */
+    --color-rose-gold-light: #e5b3bb;
+    --color-text-main: #1a0505;
+    /* Near Black for Warmth/Clarity */
+    --color-white: #ffffff;
+    --font-serif: 'Playfair Display', serif;
+    --font-sans: 'Inter', sans-serif;
+}
+
+.text-shadow-soft {
+    text-shadow: 0px 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-sans);
+    background: linear-gradient(180deg, var(--color-bg-start) 0%, var(--color-bg-end) 100%);
+    color: var(--color-text-main);
+    overflow-x: hidden;
+    /* Prevent horizontal scroll */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-serif);
+    color: var(--color-text-heading);
+}
+
+.rose-gold-text {
+    background: linear-gradient(to right, #b76e79, #d4af37, #b76e79);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    background-size: 200%;
+    animation: shine 5s linear infinite;
+}
+
+@keyframes shine {
+    0% {
+        background-position: 0% center;
+    }
+
+    100% {
+        background-position: 200% center;
+    }
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(183, 110, 121, 0.1);
+}
+
+.scrolling-container {
+    scroll-behavior: smooth;
+}
